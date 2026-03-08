@@ -687,6 +687,9 @@ class BasePluginInternal(controller.CementBaseController):
                 except requests.exceptions.ReadTimeout:
                     self.out.warn('\rGot a read timeout. Is the server overloaded? This may affect the results of your scan')
                     continue
+                except requests.exceptions.ConnectionError:
+                    self.out.warn('\rGot a connection error. Skipping.')
+                    continue
 
                 if r.status_code in expected_status:
                     plugin_url = future_array['plugin_url']
@@ -1012,4 +1015,3 @@ class BasePluginInternal(controller.CementBaseController):
             skip_lines = self.resume(file_location, error_log)
             for _ in range(skip_lines):
                 next(fh)
-
