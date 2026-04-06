@@ -44,7 +44,8 @@ setup(
         'Programming Language :: Python :: 3',
     ],
     install_requires=[
-        'cement>=2.6,<2.6.99',
+        'cement>=2.10,<2.10.99',
+        'setuptools',
         'requests',
         'pystache',
     ],
